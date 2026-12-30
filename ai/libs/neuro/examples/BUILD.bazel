@@ -1,0 +1,159 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_test")
+
+go_binary(
+    name = "mnist_example",
+    srcs = ["mnist_example.go"],
+    deps = [
+        "//ai/libs/neuro/activations",
+        "//ai/libs/neuro/data",
+        "//ai/libs/neuro/inference",
+        "//ai/libs/neuro/layers",
+        "//ai/libs/neuro/loss",
+        "//ai/libs/neuro/network",
+        "//ai/libs/neuro/utils",
+    ],
+)
+
+go_binary(
+    name = "mnist_real",
+    srcs = ["mnist_real.go"],
+    deps = [
+        "//ai/libs/neuro/activations",
+        "//ai/libs/neuro/data",
+        "//ai/libs/neuro/inference",
+        "//ai/libs/neuro/layers",
+        "//ai/libs/neuro/loss",
+        "//ai/libs/neuro/network",
+        "//ai/libs/neuro/utils",
+    ],
+)
+
+go_binary(
+    name = "mnist_production",
+    srcs = ["mnist_production.go"],
+    deps = [
+        "//ai/libs/neuro/inference",
+        "//ai/libs/neuro/utils",
+        "//platform/libs/mucks",
+        "//platform/libs/resilience4g/rate_limit",
+    ],
+)
+
+go_binary(
+    name = "mnist_production_unified",
+    srcs = ["mnist_production_unified.go"],
+    deps = [
+        "//ai/libs/neuro/inference",
+        "//ai/libs/neuro/utils",
+        "//platform/libs/mucks",
+        "//platform/libs/resilience4g/rate_limit",
+    ],
+)
+
+go_binary(
+    name = "mnist_cnn",
+    srcs = ["mnist_cnn.go"],
+    deps = [
+        "//ai/libs/neuro/activations",
+        "//ai/libs/neuro/data",
+        "//ai/libs/neuro/layers",
+        "//ai/libs/neuro/utils",
+    ],
+)
+
+go_binary(
+    name = "mnist_cnn_full",
+    srcs = ["mnist_cnn_full.go"],
+    deps = [
+        "//ai/libs/neuro/activations",
+        "//ai/libs/neuro/data",
+        "//ai/libs/neuro/inference",
+        "//ai/libs/neuro/layers",
+        "//ai/libs/neuro/network",
+        "//ai/libs/neuro/utils",
+    ],
+)
+
+go_binary(
+    name = "mnist_cnn_production",
+    srcs = ["mnist_cnn_production.go"],
+    deps = [
+        "//ai/libs/neuro/inference",
+        "//ai/libs/neuro/utils",
+        "//platform/libs/mucks",
+        "//platform/libs/resilience4g/rate_limit",
+    ],
+)
+
+go_binary(
+    name = "mnist_cnn_parallel",
+    srcs = ["mnist_cnn_parallel.go"],
+    deps = [
+        "//ai/libs/neuro/activations",
+        "//ai/libs/neuro/data",
+        "//ai/libs/neuro/inference",
+        "//ai/libs/neuro/layers",
+        "//ai/libs/neuro/network",
+        "//ai/libs/neuro/utils",
+    ],
+)
+
+go_test(
+    name = "mnist_cnn_parallel_test",
+    size = "small",
+    srcs = [
+        "mnist_cnn_parallel.go",
+        "mnist_cnn_parallel_test.go",
+    ],
+    deps = [
+        "//ai/libs/neuro/activations",
+        "//ai/libs/neuro/data",
+        "//ai/libs/neuro/inference",
+        "//ai/libs/neuro/layers",
+        "//ai/libs/neuro/network",
+        "//ai/libs/neuro/utils",
+    ],
+)
+
+go_binary(
+    name = "mnist_cnn_parallel_optimized",
+    srcs = ["mnist_cnn_parallel_optimized.go"],
+    deps = [
+        "//ai/libs/neuro/activations",
+        "//ai/libs/neuro/data",
+        "//ai/libs/neuro/inference",
+        "//ai/libs/neuro/layers",
+        "//ai/libs/neuro/network",
+        "//ai/libs/neuro/utils",
+    ],
+)
+
+go_test(
+    name = "mnist_cnn_parallel_optimized_test",
+    size = "small",
+    srcs = [
+        "mnist_cnn_parallel_optimized.go",
+        "mnist_cnn_parallel_optimized_test.go",
+    ],
+    deps = [
+        "//ai/libs/neuro/activations",
+        "//ai/libs/neuro/data",
+        "//ai/libs/neuro/inference",
+        "//ai/libs/neuro/layers",
+        "//ai/libs/neuro/network",
+        "//ai/libs/neuro/utils",
+    ],
+)
+
+go_binary(
+    name = "mnist_cnn_parallel_fixed",
+    srcs = ["mnist_cnn_parallel_fixed.go"],
+    deps = [
+        "//ai/libs/neuro/activations",
+        "//ai/libs/neuro/data",
+        "//ai/libs/neuro/inference",
+        "//ai/libs/neuro/layers",
+        "//ai/libs/neuro/network",
+        "//ai/libs/neuro/utils",
+    ],
+)

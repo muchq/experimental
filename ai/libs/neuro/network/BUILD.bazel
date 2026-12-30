@@ -1,0 +1,31 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "network",
+    srcs = [
+        "model.go",
+        "optimizer.go",
+    ],
+    importpath = "github.com/muchq/experimental/ai/libs/neuro/network",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//ai/libs/neuro/layers",
+        "//ai/libs/neuro/loss",
+        "//ai/libs/neuro/utils",
+        "@org_gonum_v1_gonum//floats:go_default_library",
+    ],
+)
+
+go_test(
+    name = "network_test",
+    size = "small",
+    srcs = ["model_test.go"],
+    embed = [":network"],
+    deps = [
+        "//ai/libs/neuro/activations",
+        "//ai/libs/neuro/data",
+        "//ai/libs/neuro/layers",
+        "//ai/libs/neuro/loss",
+        "//ai/libs/neuro/utils",
+    ],
+)

@@ -1,0 +1,30 @@
+load("@contrib_rules_jvm//java:defs.bzl", "java_test_suite")
+load("@rules_java//java:defs.bzl", "java_library")
+load("@rules_jvm_external//:defs.bzl", "artifact")
+
+java_library(
+    name = "imagine",
+    srcs = [
+        "src/main/java/com/muchq/graphics/imagine/ImageUtils.java",
+        "src/main/java/com/muchq/graphics/imagine/Radius.java",
+    ],
+    resources = ["//graphics/data:marbles_bmp"],
+    visibility = ["//visibility:public"],
+)
+
+java_test_suite(
+    name = "imagine_tests",
+    size = "small",
+    runner = "junit5",
+    srcs = ["src/test/java/com/muchq/graphics/imagine/ImageUtilsTest.java"],
+    runtime_deps = [
+        artifact("org.junit.jupiter:junit-jupiter-engine"),
+        artifact("org.junit.platform:junit-platform-launcher"),
+        artifact("org.junit.platform:junit-platform-reporting"),
+    ],
+    deps = [
+        ":imagine",
+        artifact("org.junit.jupiter:junit-jupiter-api"),
+        artifact("org.assertj:assertj-core"),
+    ],
+)

@@ -30,6 +30,8 @@ jobs:
           disk-cache: ${{ github.workflow }}
           repository-cache: true
 
-      # No test targets yet; building every target is the check.
       - name: Build
         run: bazel build //...
+
+      - name: Test
+        run: bazel test //...

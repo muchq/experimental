@@ -1,2 +1,5 @@
 /bazel-*
 /.bazelrc.user
+target
+models
+checkpoints

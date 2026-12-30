@@ -1,0 +1,30 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "inference",
+    srcs = [
+        "inference.go",
+        "serialization.go",
+    ],
+    importpath = "github.com/muchq/experimental/ai/libs/neuro/inference",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//ai/libs/neuro/activations",
+        "//ai/libs/neuro/layers",
+        "//ai/libs/neuro/network",
+        "//ai/libs/neuro/utils",
+    ],
+)
+
+go_test(
+    name = "inference_test",
+    size = "small",
+    srcs = ["serialization_test.go"],
+    embed = [":inference"],
+    deps = [
+        "//ai/libs/neuro/activations",
+        "//ai/libs/neuro/layers",
+        "//ai/libs/neuro/network",
+        "//ai/libs/neuro/utils",
+    ],
+)
