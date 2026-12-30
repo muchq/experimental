@@ -10,6 +10,9 @@ common --tool_java_runtime_version=remotejdk_25
 common --incompatible_enable_proto_toolchain_resolution
 common --@com_google_protobuf//bazel/toolchains:prefer_prebuilt_protoc
 
+build --compilation_mode=opt
+common --test_output=errors
+
 common --enable_platform_specific_config
 build:macos --features=-module_maps
 # llvm turns on shared cc_library outputs, and ld64 rejects a dylib whose

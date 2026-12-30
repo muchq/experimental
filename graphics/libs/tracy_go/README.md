@@ -36,10 +36,10 @@ The ray tracer consists of several key components:
 
 ```bash
 # Build the ray tracer
-bazel build //graphics/libs/tracy_go
+bazel build //graphics/libs/tracy_go:tracy
 
 # Run the ray tracer
-bazel run //graphics/libs/tracy_go
+bazel run //graphics/libs/tracy_go:demo
 
 # Run tests
 bazel test //graphics/libs/tracy_go:tracy_test

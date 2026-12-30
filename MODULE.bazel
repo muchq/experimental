@@ -110,7 +110,6 @@ use_repo(
 )
 
 # Protobuf, for the gRPC example
-bazel_dep(name = "rules_proto", version = "7.1.0")
 bazel_dep(name = "protobuf", version = "36.2", repo_name = "com_google_protobuf")
 
 # Rust
@@ -123,9 +122,16 @@ TARGET_TRIPLES = [
     "x86_64-unknown-linux-gnu",
 ]
 
+# rustc links with -nodefaultlibs, under which clang uses neither the toolchain's
+# -rtlib= nor its --unwindlib= and warns about both on every Rust link.
+QUIET_UNUSED_LINK_ARGS = ["-Clink-arg=-Wno-unused-command-line-argument"]
+
 toolchains = use_extension("@rules_rs//rs/toolchains:module_extension.bzl", "toolchains")
 toolchains.toolchain(
     edition = "2024",
+    # rules_rust reads one list or the other, never both.
+    extra_exec_rustc_flags = {triple: QUIET_UNUSED_LINK_ARGS for triple in TARGET_TRIPLES},
+    extra_rustc_flags = {triple: QUIET_UNUSED_LINK_ARGS for triple in TARGET_TRIPLES},
     version = "1.97.1",
 )
 use_repo(toolchains, "default_rust_toolchains")

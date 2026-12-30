@@ -17,7 +17,6 @@ java_test_suite(
     size = "small",
     runner = "junit5",
     srcs = ["src/test/java/com/muchq/graphics/imagine/ImageUtilsTest.java"],
-    data = ["//graphics/data:marbles"],
     runtime_deps = [
         artifact("org.junit.jupiter:junit-jupiter-engine"),
         artifact("org.junit.platform:junit-platform-launcher"),

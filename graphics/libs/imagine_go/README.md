@@ -19,7 +19,7 @@ This project uses both Go modules and Bazel for building:
 go build ./...
 
 # Using Bazel
-bazel build //graphics/libs/imagine_go:...
+bazel build //graphics/libs/imagine_go/...
 ```
 
 ## Testing
@@ -29,7 +29,7 @@ bazel build //graphics/libs/imagine_go:...
 go test ./...
 
 # Using Bazel
-bazel test //graphics/libs/imagine_go:...
+bazel test //graphics/libs/imagine_go/...
 ```
 
 ## Example Usage
@@ -48,7 +48,7 @@ if err != nil {
 ```
 
 ```shell
-bazel build //graphics/libs/imagine_go
+bazel build //graphics/libs/imagine_go:images
 bazel-bin/graphics/libs/imagine_go/images_/images graphics/data/tippo.png 15
 open graphics/data/tippo.png graphics/data/tippo.png.grey.Box.png graphics/data/tippo.png.grey.X.png graphics/data/tippo.png.grey.Y.png
 ```

@@ -1,18 +1,39 @@
 package lib
 
 import (
-	"fmt"
 	"image"
 	"image/color"
+	"image/png"
+	"os"
+	"path/filepath"
 	"testing"
 )
 
 func TestReadImage(t *testing.T) {
-	_, imageType, err := ReadImage("/static_content/marbles.png")
+	path := filepath.Join(t.TempDir(), "in.png")
+	f, err := os.Create(path)
 	if err != nil {
-		fmt.Println("whyyyyyyyyyyyy")
-	} else {
-		fmt.Print(imageType)
+		t.Fatal(err)
+	}
+	if err := png.Encode(f, newRBGA(3, 2)); err != nil {
+		t.Fatal(err)
+	}
+	if err := f.Close(); err != nil {
+		t.Fatal(err)
+	}
+
+	img, imageType, err := ReadImage(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if imageType != "png" || img.Bounds().Dx() != 3 || img.Bounds().Dy() != 2 {
+		t.Fatalf("got %s %v, want a 3x2 png", imageType, img.Bounds())
+	}
+}
+
+func TestReadImageMissingFile(t *testing.T) {
+	if _, _, err := ReadImage(filepath.Join(t.TempDir(), "missing.png")); err == nil {
+		t.Fatal("expected an error")
 	}
 }
 

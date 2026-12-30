@@ -4,21 +4,20 @@ This directory contains WIP Java implementations of some card games. It provides
 
 ## Related Projects
 
-- [Rust Implementation](../../../../rust/cards)
-- [C++ Implementation](../../../../cpp/cards)
+- [C++ Implementation](https://github.com/muchq/MoonBase/tree/main/domains/games/libs/cards)
 
 ## Building
 
 This project uses Bazel for building:
 
 ```bash
-bazel build //games/libs/cards_java:...
+bazel build //games/libs/cards_java/...
 ```
 
 ## Testing
 
 ```bash
-bazel test //games/libs/cards_java:...
+bazel test //games/libs/cards_java/...
 ```
 
 ## TODO:
