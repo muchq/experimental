@@ -1,8 +1,7 @@
 # experimental
 
-A Bazel monorepo for graphics experiments that don't belong in
-[MoonBase](https://github.com/muchq/MoonBase): SDL3 and raylib demos, built with
-native `cc_*` rules on a hermetic LLVM toolchain.
+A Bazel monorepo for experiments and learning projects that don't belong in
+[MoonBase](https://github.com/muchq/MoonBase), in C++, Go, Java and Rust.
 
 | Target | What |
 |---|---|
@@ -10,9 +9,22 @@ native `cc_*` rules on a hermetic LLVM toolchain.
 | `//graphics/apps/mandelbrot` | Mandelbrot set explorer on SDL3 |
 | `//graphics/apps/tubing` | SDL3 graphics demo |
 | `//graphics/apps/raylib_example` | Hello-world raylib window |
+| `//graphics/apps/sobel_cli` | Sobel edge detection, on the Java Imagine |
+| `//graphics/libs/imagine`, `imagine_go` | Image processing in Java and Go |
+| `//graphics/libs/tracy_go` | Ray tracer in Go |
+| `graphics/libs/scraphics` | Ray tracer in Scala; not built |
+| `//ai/libs/ncm`, `//ai/apps/ncm_cli` | Next-concept model training and inference in Rust |
+| `//ai/libs/neuro` | Neural networks in Go, with MNIST examples |
+| `//chat/...` | Yochat, a Netty chat server |
+| `//games/libs/cards_java` | Card games in Java |
+| `//games/libs/toyfish` | Toy chess engine in Go |
+| `//leet/...` | C++ exercises and a C string splitter |
+| `//platform/apis/example_grpc_go` | Sample gRPC service in Go |
+| `//platform/libs/resilience4g`, `clock`, `mucks` | Go rate limiting, and what it needs |
 
 ```bash
 bazel build //...
+bazel test //...
 bazel run //graphics/apps/mandelbrot
 ```
 
@@ -29,5 +41,8 @@ bazel run //graphics/apps/mandelbrot
 - **rules_bison patch:** glfw links xkbcommon, whose parser rules_bison
   generates with a helper that calls `getenv` without `<cstdlib>`, which
   LLVM 23's libc++ no longer includes transitively.
+
+- **Go, Rust and Java:** pinned in `go.mod`, `Cargo.toml` and `MODULE.bazel`. After
+  changing a Java artifact, run `REPIN=1 bazel run @maven//:pin`.
 
 Machine-specific flags go in `.bazelrc.user`, which is gitignored.

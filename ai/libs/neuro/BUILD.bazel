@@ -1,0 +1,18 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "neuro",
+    srcs = [],
+    importpath = "github.com/muchq/experimental/ai/libs/neuro",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//ai/libs/neuro/activations",
+        "//ai/libs/neuro/data",
+        "//ai/libs/neuro/embeddings",
+        "//ai/libs/neuro/inference",
+        "//ai/libs/neuro/layers",
+        "//ai/libs/neuro/loss",
+        "//ai/libs/neuro/network",
+        "//ai/libs/neuro/utils",
+    ],
+)
