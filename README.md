@@ -38,10 +38,6 @@ bazel run //graphics/apps/mandelbrot
   release and `//third_party:raylib.BUILD` builds it on the BCR `glfw` module,
   as raylib's own CMake does with `USE_EXTERNAL_GLFW=ON`. Nothing links libGL:
   OpenGL 3.3 goes through raylib's bundled glad via `glfwGetProcAddress`.
-- **rules_bison patch:** glfw links xkbcommon, whose parser rules_bison
-  generates with a helper that calls `getenv` without `<cstdlib>`, which
-  LLVM 23's libc++ no longer includes transitively.
-
 - **Go, Rust and Java:** pinned in `go.mod`, `Cargo.toml` and `MODULE.bazel`. After
   changing a Java artifact, run `REPIN=1 bazel run @maven//:pin`.
 
