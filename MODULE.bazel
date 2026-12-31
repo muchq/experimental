@@ -106,7 +106,7 @@ bazel_dep(name = "protobuf", version = "36.2", repo_name = "com_google_protobuf"
 
 # Rust
 bazel_dep(name = "rules_rs", version = "0.2.1")
-bazel_dep(name = "rules_shell", version = "0.8.0")
+bazel_dep(name = "rules_shell", version = "0.10.0")
 
 TARGET_TRIPLES = [
     "aarch64-apple-darwin",
