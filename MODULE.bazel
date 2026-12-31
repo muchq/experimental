@@ -74,7 +74,7 @@ osx.frameworks(names = [
 bazel_dep(name = "sdl3", version = "3.4.22")
 
 # raylib's desktop backend. raylib itself is not in the BCR.
-bazel_dep(name = "glfw", version = "3.5.1.bcr.1")
+bazel_dep(name = "glfw", version = "3.5.1.bcr.2")
 
 raylib = use_extension("//third_party:extensions.bzl", "raylib")
 use_repo(raylib, "raylib")
